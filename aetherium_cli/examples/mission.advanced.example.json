@@ -1,0 +1,64 @@
+{
+  "name": "advanced cli mission",
+  "description": "Demonstrates API-created missions, JS rendering, authorized login session persistence, proxy routing, CAPTCHA detection, and SQLite output.",
+  "seeds": [
+    "https://example.org/app"
+  ],
+  "requires_js": true,
+  "captcha_bypass": true,
+  "proxies": [
+    {
+      "url": "http://proxy-user:proxy-pass@127.0.0.1:8080",
+      "geo": "US"
+    },
+    {
+      "url": "socks5://127.0.0.1:9050",
+      "geo": "EU"
+    }
+  ],
+  "proxy_sticky_sessions": true,
+  "preferred_geo": "US",
+  "auth": {
+    "login_url": "https://example.org/login",
+    "username_selector": "input[name='username']",
+    "password_selector": "input[name='password']",
+    "username": "YOUR_USERNAME",
+    "password": "YOUR_PASSWORD",
+    "submit_selector": "button[type='submit']",
+    "success_selector": "nav .account",
+    "session_name": "example_org"
+  },
+  "scope": {
+    "allowed_domains": [
+      "example.org"
+    ],
+    "disallowed_domains": [],
+    "max_depth": 2,
+    "max_pages": 100,
+    "follow_external": false
+  },
+  "policy": {
+    "respect_robots_txt": true,
+    "delay_seconds": 1.0,
+    "timeout_seconds": 20,
+    "max_retries": 2,
+    "max_response_bytes": 2000000,
+    "user_agent": "AetheriumCLI/0.2"
+  },
+  "discovery": {
+    "use_sitemaps": true,
+    "max_sitemap_urls": 500
+  },
+  "extraction": {
+    "keywords": [
+      "example",
+      "research"
+    ],
+    "min_relevance": 0.0,
+    "include_text": true,
+    "max_text_chars": 12000
+  },
+  "output": {
+    "collection": "default"
+  }
+}

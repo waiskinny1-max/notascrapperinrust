@@ -1,0 +1,35 @@
+{
+  "name": "example public crawl",
+  "description": "Collect public pages relevant to an example topic.",
+  "seeds": [
+    "https://example.org"
+  ],
+  "scope": {
+    "allowed_domains": ["example.org"],
+    "disallowed_domains": [],
+    "max_depth": 2,
+    "max_pages": 25,
+    "follow_external": false
+  },
+  "policy": {
+    "respect_robots_txt": true,
+    "delay_seconds": 1.0,
+    "timeout_seconds": 15,
+    "max_retries": 2,
+    "max_response_bytes": 2000000,
+    "user_agent": "AetheriumCLI/0.1 (+https://example.org/bot-info)"
+  },
+  "discovery": {
+    "use_sitemaps": true,
+    "max_sitemap_urls": 100
+  },
+  "extraction": {
+    "keywords": ["example"],
+    "min_relevance": 0.0,
+    "include_text": true,
+    "max_text_chars": 12000
+  },
+  "output": {
+    "collection": "default"
+  }
+}

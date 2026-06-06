@@ -1,0 +1,41 @@
+{
+  "name": "Owned WAF resilience validation - safe mode",
+  "seeds": ["https://qa.example.com/"],
+  "requires_js": true,
+  "privacy_extension_simulation": true,
+  "captcha_bypass": false,
+  "resilience_failover": true,
+  "max_failover_attempts": 1,
+  "preferred_geo": "US",
+  "proxies": [
+    {"url": "http://proxy-us-1.example.internal:8080", "geo": "US"},
+    {"url": "http://proxy-eu-1.example.internal:8080", "geo": "EU"}
+  ],
+  "proxy_sticky_sessions": true,
+  "policy": {
+    "delay_seconds": 1.0,
+    "max_retries": 1,
+    "timeout_seconds": 20,
+    "respect_robots_txt": true,
+    "max_response_bytes": 2000000
+  },
+  "scope": {
+    "allowed_domains": ["qa.example.com"],
+    "disallowed_domains": [],
+    "follow_external": false,
+    "max_depth": 1,
+    "max_pages": 20
+  },
+  "discovery": {
+    "use_sitemaps": false,
+    "max_sitemap_urls": 100
+  },
+  "extraction": {
+    "min_relevance": 0.0,
+    "include_patterns": [],
+    "exclude_patterns": []
+  },
+  "output": {
+    "collection": "waf_validation_safe"
+  }
+}
